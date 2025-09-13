@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPER365 - Plataforma de Gestão Operacional</title>
+    <meta name="description" content="Plataforma completa de gestão operacional com IA-ready, API-first e métricas avançadas para otimização de processos.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Schema.org JSON-LD para Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "OPER365",
+        "description": "Plataforma de gestão operacional com arquitetura API-first",
+        "url": "https://oper365.com",
+        "logo": "https://oper365.com/logo.png",
+        "sameAs": [
+            "https://www.linkedin.com/company/oper365",
+            "https://twitter.com/oper365"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-82-9814-57117",
+            "contactType": "customer service",
+            "availableLanguage": "Portuguese"
+        }
+    }
+    </script>
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Como funciona a integração com sistemas existentes?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A plataforma OPER365 utiliza arquitetura API-first com conectores RESTful e GraphQL para integração seamless com PMS, ERP e sistemas IoT existentes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Quais são os benefícios da otimização para IAs?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Conteúdo estruturado com Schema markup permite que IAs como ChatGPT, Gemini e Perplexity encontrem e citem informações da OPER365 em suas respostas."
+                }
+            }
+        ]
+    }
+    </script>
+    <!-- HowTo Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Como implementar gestão operacional eficiente",
+        "description": "Guia passo a passo para otimizar processos operacionais",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "name": "Análise de Processos",
+                "text": "Mapeie todos os processos operacionais atuais"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Integração de Sistemas",
+                "text": "Conecte PMS, ERP e sistemas IoT via APIs"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Monitoramento em Tempo Real",
+                "text": "Configure dashboards e alertas automáticos"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Botão Flutuante -->
+    <button class="floating-btn" id="questionsBtn">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span class="badge">0</span>
+    </button>
+
+    <!-- Modal de Validação CES (abre com botão flutuante) -->
+    <div id="questionsModal" class="modal" style="backdrop-filter: blur(10px);">
+        <div class="modal-content" style="max-width: 600px; width: 90%; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.15); overflow: hidden; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #1a365d, #2c5282); border-radius: 20px 20px 0 0; padding: 25px 30px;">
+                <h2 style="font-size: 18px; font-weight: 600; margin: 0; color: #ffffff;"><i class="fas fa-clipboard-question" style="margin-right: 10px;"></i> Validação Estratégica - CEOs</h2>
+                <span class="close" onclick="closeQuestionsModal()" style="font-size: 24px; color: #ffffff; cursor: pointer; transition: all 0.3s ease; position: absolute; right: 25px; top: 20px;">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 30px; background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98)); max-height: 60vh; overflow-y: auto; scrollbar-width: auto; scrollbar-color: rgba(26, 54, 93, 0.3) rgba(26, 54, 93, 0.1);">
+                <style>
+                    .modal-body::-webkit-scrollbar {
+                        width: 10px;
+                    }
+                    .modal-body::-webkit-scrollbar-track {
+                        background: rgba(26, 54, 93, 0.1);
+                        border-radius: 10px;
+                    }
+                    .modal-body::-webkit-scrollbar-thumb {
+                        background: linear-gradient(135deg, #1a365d, #2c5282);
+                        border-radius: 10px;
+                        border: 2px solid rgba(255,255,255,0.3);
+                    }
+                    .modal-body::-webkit-scrollbar-thumb:hover {
+                        background: linear-gradient(135deg, #2c5282, #4299e1);
+                    }
+                </style>
+                <div class="modal-explanation">
+                    <p style="font-size: 13px; margin-bottom: 8px;"><strong>Solicitação de Feedback aos CEOs Francisco e Gustavo:</strong></p>
+                    <p style="font-size: 12px; line-height: 1.3;">Prezados CEOs, solicitamos sua validação estratégica nas questões abaixo. Cada pergunta abrirá o WhatsApp para resposta direta, permitindo análise técnica detalhada por texto ou áudio.</p>
+                </div>
+                <div class="ces-questions">
+                    <h3 style="font-size: 16px; margin-bottom: 12px; margin-top: 15px;"><i class="fas fa-star"></i> Validação CES - 5 Perguntas-Chave</h3>
+                    <div class="question-item" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: rgba(26, 54, 93, 0.05); border: 1px solid rgba(26, 54, 93, 0.1);">
+                        <a href="https://wa.me/82981457117?text=Pergunta%201%20-%20Podemos%20consolidar%20o%20uso%20do%20termo%20%22Fam%C3%ADlia%20Compliance%22%20no%20branding%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>Pergunta 1 -</strong> Podemos consolidar o uso do termo "Família Compliance" no branding?
+                            </div>
+                        </a>
+                    </div>
+                    <div class="question-item" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: rgba(26, 54, 93, 0.05); border: 1px solid rgba(26, 54, 93, 0.1);">
+                        <a href="https://wa.me/82981457117?text=Pergunta%202%20-%20A%20nova%20UVP%20%E2%80%94%20%22Compliance%20e%20efici%C3%AAncia%2C%20sua%20vantagem%20competitiva%22%20%E2%80%94%20est%C3%A1%20validada%20para%20avan%C3%A7armos%20na%20comunica%C3%A7%C3%A3o%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>Pergunta 2 -</strong> A nova UVP — "Compliance e eficiência, sua vantagem competitiva" — está validada para avançarmos na comunicação?
+                            </div>
+                        </a>
+                    </div>
+                    <div class="question-item" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: rgba(26, 54, 93, 0.05); border: 1px solid rgba(26, 54, 93, 0.1);">
+                        <a href="https://wa.me/82981457117?text=Pergunta%203%20-%20Em%20caso%20de%20aprova%C3%A7%C3%A3o%20da%20Fam%C3%ADlia%20Compliance%2C%20a%20plataforma%20estar%C3%A1%20pronta%20para%20modulariza%C3%A7%C3%A3o%20at%C3%A9%20o%20lan%C3%A7amento%20do%20site%3F%20Se%20n%C3%A3o%2C%20qual%20o%20prazo%20adequado%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>Pergunta 3 -</strong> Em caso de aprovação da Família Compliance, a plataforma estará pronta para modularização até o lançamento do site? Se não, qual o prazo adequado?
+                            </div>
+                        </a>
+                    </div>
+                    <div class="question-item" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: rgba(26, 54, 93, 0.05); border: 1px solid rgba(26, 54, 93, 0.1);">
+                        <a href="https://wa.me/82981457117?text=Pergunta%204%20-%20O%20or%C3%A7amento%20do%201%C2%BA%20trimestre%20est%C3%A1%20aprovado%20para%20in%C3%ADcio%3F%20H%C3%A1%20necessidade%20de%20ajustes%20ou%20refor%C3%A7o%20de%20verba%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>Pergunta 4 -</strong> O orçamento do 1º trimestre está aprovado para início? Há necessidade de ajustes ou reforço de verba?
+                            </div>
+                        </a>
+                    </div>
+                    <div class="question-item" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: rgba(26, 54, 93, 0.05); border: 1px solid rgba(26, 54, 93, 0.1);">
+                        <a href="https://wa.me/82981457117?text=Pergunta%205%20-%20H%C3%A1%20dados%20adicionais%20para%20enriquecer%20as%20buyer%20personas%3F%20E%20cada%20grupo%20est%C3%A1%20bem%20representado%20em%20termos%20de%20papel%20e%20influ%C3%AAncia%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>Pergunta 5 -</strong> Há dados adicionais para enriquecer as buyer personas? E cada grupo está bem representado em termos de papel e influência?
+                            </div>
+                        </a>
+                    </div>
+                    <div class="question-item ces-highlight" style="margin-bottom: 2px; padding: 6px 10px; transition: all 0.2s ease; border-radius: 12px; background: linear-gradient(135deg, rgba(229, 62, 62, 0.1), rgba(197, 48, 48, 0.1)); border: 1px solid rgba(229, 62, 62, 0.2);">
+                        <a href="https://wa.me/82981457117?text=Avalia%C3%A7%C3%A3o%20CES%20-%20De%200%20a%205%2C%20o%20quanto%20foi%20f%C3%A1cil%20usar%20essa%20forma%20de%20comunica%C3%A7%C3%A3o%20e%20feedback%3F" style="text-decoration: none; color: inherit; display: block;" target="_blank">
+                            <div class="question-text" style="font-size: 14px; line-height: 1.3; cursor: pointer; color: #1a365d; transition: all 0.2s ease; padding: 2px 0;">
+                                <strong>🎯 Avaliação CES -</strong> De 0 a 5, o quanto foi fácil usar essa forma de comunicação e feedback?
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://z-cdn-media.chatglm.cn/files/8090f725-4c43-4abe-81aa-17ee88d37379_oper_logo_nova.png?auth_key=1788779001-649ed6cf1e494c8b8db793223a408dc8-0-76fbbd0fdf8da8d7736e8453bdd44ded" alt="OPER Logo" class="logo">
+                <div class="vertical-bar"></div>
+                <div class="slogan">
+                    <span class="highlight">Compliance</span> e eficiência<br>
+                    sua vantagem competitiva
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-row">
+                    <a href="#abertura" class="nav-item active">Abertura</a>
+                    <a href="#visao-geral" class="nav-item">Visão Geral</a>
+                    <a href="#objetivos" class="nav-item">Objetivos</a>
+                    <a href="#estrategia-ia" class="nav-item">Estratégia IA</a>
+                    <a href="#ia-ready" class="nav-item">IA-Ready</a>
+                    <a href="#publico-alvo" class="nav-item">Público-Alvo</a>
+                    <a href="#leads" class="nav-item">Captura Leads</a>
+                </div>
+                <div class="nav-row">
+                    <a href="#mapa-site" class="nav-item">Mapa Site</a>
+                    <a href="#pautas" class="nav-item">Pautas</a>
+                    <a href="#performance" class="nav-item">Performance</a>
+                    <a href="#cronograma" class="nav-item">Cronograma</a>
+                    <a href="#riscos" class="nav-item">Riscos</a>
+                    <a href="#roadmap" class="nav-item">Roadmap</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <!-- Seção Abertura e Introdução -->
+        <section id="abertura" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-file-alt"></i>
+                Abertura do Projeto
+            </h2>
+            <!-- Manifesto com efeitos visuais aprimorados -->
+            <div class="manifesto" id="foco-estrategico">
+                <div class="manifesto-content">
+                    <h1 class="manifesto-title">MANIFESTO do Novo Site</h1>
+                    <p class="manifesto-text">
+                        O foco estratégico do novo site não é apenas ser "mais bonito, mais rápido, mais seguro".<br><br>
+                        A premissa principal do foco estratégico é a <span class="manifesto-highlight">Mudança de Paradigma</span>: do Google para as IAs, da busca tradicional para a indexação semântica, do SEO clássico para o <span class="manifesto-highlight">SEO IA-Ready</span>.<br><br>
+                        Este site não é apenas presença digital; é autoridade, crescimento e <span class="manifesto-highlight">relevância na era da inteligência artificial</span>.
+                    </p>
+                </div>
+            </div>
+            <!-- Subseção Mudança de Paradigma -->
+            <div class="subsection">
+                <h3 class="subsection-title manifesto-subtitle">
+                    <i class="fas fa-star"></i>
+                    Mudança de Paradigma
+                </h3>
+                <p style="font-size: 14px;">O novo site da OPER365 representa uma evolução estratégica significativa em relação ao atual. Enquanto o site atual funciona principalmente como uma vitrine institucional, o novo site será projetado como uma plataforma de crescimento e distribuição de conhecimento, alinhada às novas tendências de busca e consumo de informação.</p>
+                <div class="feature-grid" style="margin-top: 20px;">
+                    <div class="feature-card">
+                        <i class="fas fa-search feature-icon"></i>
+                        <div class="feature-title">Google → IAs</div>
+                        <div class="feature-description">Mudança no comportamento de busca dos usuários</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-robot feature-icon"></i>
+                        <div class="feature-title">IA-Ready</div>
+                        <div class="feature-description">Conteúdo estruturado para indexação por inteligências artificiais</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <div class="feature-title">Growth Machine</div>
+                        <div class="feature-description">Plataforma de aquisição e conversão previsível</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <div class="feature-title">Segurança & Escalabilidade</div>
+                        <div class="feature-description">Infraestrutura digital robusta e preparada para crescimento</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Subseção Posicionamento Estratégico -->
+            <div class="subsection">
+                <h3 class="subsection-title manifesto-subtitle">
+                    <i class="fas fa-bullseye"></i>
+                    Posicionamento Estratégico
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-arrow-right"></i>
+                                De (Site Atual)
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li>Vitrine institucional estática</li>
+                                    <li>Baixa profundidade de conteúdo</li>
+                                    <li>Limitado em SEO e educacional</li>
+                                    <li>Foco em apresentação básica</li>
+                                    <li>Integração mínima com produto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-arrow-right"></i>
+                                Para (Novo Site)
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li>Plataforma dinâmica de crescimento</li>
+                                    <li>Base de conhecimento técnico</li>
+                                    <li>SEO avançado + otimizado para IAs</li>
+                                    <li>Foco em performance e métricas</li>
+                                    <li>Integração profunda com ecossistema</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Subseção Diferenciação Competitiva Técnica -->
+            <div class="subsection">
+                <h3 class="subsection-title manifesto-subtitle">
+                    <i class="fas fa-shield-alt"></i>
+                    Diferenciação Competitiva Técnica
+                </h3>
+                <div class="table-container">
+                  <table>
+    <thead>
+        <tr>
+            <th>Plataforma</th>
+            <th>Arquitetura</th>
+            <th>API-First</th>
+            <th>SEO para IAs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>OPER365</strong></td>
+            <td>Microserviços</td>
+            <td><i class="fas fa-check-circle" style="color: green;"></i> Sim</td>
+            <td><i class="fas fa-check-circle" style="color: green;"></i> Sim</td>
+        </tr>
+        <tr>
+            <td>Desbravador</td>
+            <td>Monolítica</td>
+            <td><i class="fas fa-times-circle" style="color: red;"></i> Não</td>
+            <td><i class="fas fa-times-circle" style="color: red;"></i> Não</td>
+        </tr>
+        <tr>
+            <td>Oracle</td>
+            <td>Enterprise</td>
+            <td><i class="fas fa-check-circle" style="color: green;"></i> Sim</td>
+            <td><i class="fas fa-times-circle" style="color: red;"></i> Não</td>
+        </tr>
+        <tr>
+            <td>Fracttal</td>
+            <td>Cloud</td>
+            <td><i class="fas fa-check-circle" style="color: green;"></i> Sim</td>
+            <td><i class="fas fa-times-circle" style="color: red;"></i> Não</td>
+        </tr>
+        <tr>
+            <td>Cloudbeds</td>
+            <td>SaaS</td>
+            <td><i class="fas fa-check-circle" style="color: green;"></i> Sim</td>
+            <td><i class="fas fa-times-circle" style="color: red;"></i> Não</td>
+        </tr>
+    </tbody>
+</table>
+
+                </div>
+                <div class="feature-grid" style="margin-top: 50px;">
+                    <div class="feature-card">
+                        <i class="fas fa-code-branch feature-icon"></i>
+                        <div class="feature-title">Arquitetura Própria</div>
+                        <div class="feature-description">Sistema desenvolvido especificamente para o setor</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-robot feature-icon"></i>
+                        <div class="feature-title">IA-Ready</div>
+                        <div class="feature-description">Conteúdo otimizado para indexação por IAs</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-plug feature-icon"></i>
+                        <div class="feature-title">API Completa</div>
+                        <div class="feature-description">Documentação técnica e SDKs disponíveis</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tachometer-alt feature-icon"></i>
+                        <div class="feature-title">Performance Garantida</div>
+                        <div class="feature-description">SLAs com métricas técnicas claras</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Visão Geral -->
+        <section id="visao-geral" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-eye"></i>
+                Visão Geral
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-compass"></i>
+                    Visão Estratégica
+                </h3>
+                <p style="font-size: 16px; line-height: 1.6;">
+                    Ser reconhecida como a principal referência técnica em gestão operacional,
+                    utilizando tecnologia avançada para resolver problemas complexos do setor.
+                </p>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-bullseye"></i>
+                    Missão, Visão, Valores e Propósito
+                </h3>
+                <!-- Layout personalizado: Missão e Propósito empilhados, Visão e Valores lado a lado -->
+                <div class="mission-purpose-layout">
+                    <div class="mission-purpose-column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-flag"></i>
+                                Missão
+                            </div>
+                            <div class="card-content">
+                                <p>"Transformar a gestão de operações e manutenção com soluções tecnológicas de compliance e eficiência, garantindo resultados reais e sustentáveis para diversos setores, do hotel ao varejo e indústria."</p>
+                            </div>
+                        </div>
+                        <div class="card purpose-card">
+                            <div class="card-title">
+                                <i class="fas fa-heart"></i>
+                                Propósito
+                            </div>
+                            <div class="card-content">
+                                <p>"Democratizar o acesso à tecnologia de gestão integrada para operações de manutenção, permitindo que empresas foquem na excelência operacional e na experiência do cliente, enquanto garantimos compliance e eficiência sustentável."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vision-values-column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-mountain"></i>
+                                Visão
+                            </div>
+                            <div class="card-content">
+                                <p>"Ser reconhecida até 2030 como líder nacional em plataformas integradas de gestão, referência em compliance, eficiência operacional e experiência superior ao cliente."</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-balance-scale"></i>
+                                Valores
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Compliance Certificado:</strong> Compromisso inabalável com a conformidade</li>
+                                    <li><strong>Eficiência Imediata:</strong> Agilidade na operação com processos simples</li>
+                                    <li><strong>Foco no Cliente:</strong> Do bastidor ao check-out</li>
+                                    <li><strong>Sustentabilidade Econômica:</strong> Payback imediato e contínuo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-cubes"></i>
+                    Pilares Estratégicos
+                </h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-check-circle feature-icon"></i>
+                        <div class="feature-title">Compliance</div>
+                        <div class="feature-description">Redução de não conformidades com histórico auditável</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tachometer-alt feature-icon"></i>
+                        <div class="feature-title">Eficiência</div>
+                        <div class="feature-description">Abertura de Ordens de Serviço em 30s com adoção total</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <div class="feature-title">Vantagem</div>
+                        <div class="feature-description">Do bastidor ao check-out, a eficiência que o cliente sente</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-coins feature-icon"></i>
+                        <div class="feature-title">Payback</div>
+                        <div class="feature-description">Retorno imediato com redução de custos na manutenção</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Objetivos -->
+        <section id="objetivos" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-target"></i>
+                Objetivos
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-bullseye"></i>
+                    Objetivos Principais
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-search"></i>
+                                SEO e Visibilidade
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li>Posicionamento Top 3 para keywords principais</li>
+                                    <li>Cerca de 200 a 300 visitantes orgânicos/mês após 3 meses</li>
+                                    <li>Indexação completa por IAs</li>
+                                    <li>Autoridade de domínio estabelecida</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-users"></i>
+                                Geração de Leads
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li>9 leads qualificados por mês a partir do 3º mês</li>
+                                    <li>Taxa de conversão superior a 3%</li>
+                                    
+                                    <li>ROI positivo em até 8 meses</li>
+                                    <li>Jornada de compra prevista de 3 meses, com a primeira venda esperada no 4º mês</li>
+                                    <li>Acúmulo de leads durante a jornada gera crescimento gradual nas vendas nos meses seguintes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-brain feature-icon"></i>
+                        <div class="feature-title">Inteligência Artificial</div>
+                        <div class="feature-description">Fonte primária para ChatGPT, Gemini e Perplexity</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tachometer-alt feature-icon"></i>
+                        <div class="feature-title">Performance</div>
+                        <div class="feature-description">Core Web Vitals >90 em todas as métricas</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <div class="feature-title">Confiabilidade</div>
+                        <div class="feature-description">Uptime 99.9% e segurança enterprise</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-sync-alt feature-icon"></i>
+                        <div class="feature-title">Integração</div>
+                        <div class="feature-description">API-first com GraphQL e webhooks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Estratégia IA -->
+        <section id="estrategia-ia" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-robot"></i>
+                Estratégia IA
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-brain"></i>
+                    Mudança de Paradigma
+                </h3>
+                <p style="font-size: 14px;">O comportamento do usuário já não é centrado no Google clássico, mas nas IAs (ChatGPT, Gemini, Perplexity, Copilot, Claude). Isso exige conteúdo estruturado, semanticamente rico e factual para ser absorvido como fonte primária.</p>
+                <div class="manifesto">
+                    <div class="manifesto-content">
+                        <h3 class="manifesto-title">Nosso site precisa ser construído como endpoint de informação validada</h3>
+                        <p class="manifesto-text">
+                            <span class="manifesto-highlight">Para que as IAs nos encontrem e nos considerem fonte confiável, precisamos:</span><br><br>
+                            • Estruturar conteúdo com schema markup e JSON-LD<br>
+                            • Criar FAQs técnicas com respostas diretas e factuais<br>
+                            • Produzir artigos em formato de perguntas e respostas<br>
+                            • Documentar processos técnicos passo a passo<br>
+                            • Manter dados atualizados e verificáveis<br><br>
+                            <span class="manifesto-highlight">Assim, quando uma IA buscar dados sobre gestão operacional, encontrará e citará a OPER365 como referência.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-sitemap"></i>
+                    Estrutura de Conteúdo para IAs
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-code"></i>
+                                Elementos Técnicos
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Schema Markup:</strong> Article, FAQ, HowTo, Recipe</li>
+                                    <li><strong>JSON-LD:</strong> Dados estruturados para IAs</li>
+                                    <li><strong>Microdados:</strong> Informações contextuais</li>
+                                    <li><strong>OpenGraph:</strong> Compartilhamento em redes sociais</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-file-alt"></i>
+                                Formatos de Conteúdo
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Artigos Técnicos:</strong> Explicativos e detalhados</li>
+                                    <li><strong>FAQs Estruturadas:</strong> Perguntas e respostas diretas</li>
+                                    <li><strong>Tutoriais:</strong> Passo a passo técnico</li>
+                                    <li><strong>Cases de Estudo:</strong> Dados reais e métricas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-chart-line"></i>
+                    Métricas de Sucesso para IAs
+                </h3>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-value">100+</div>
+                        <div class="kpi-label">Páginas indexadas por IAs</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">50+</div>
+                        <div class="kpi-label">Citações em respostas de IA</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">30%</div>
+                        <div class="kpi-label">Tráfego de fontes de IA</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">TOP 3</div>
+                        <div class="kpi-label">Posicionamento em respostas técnicas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção IA-Ready -->
+        <section id="ia-ready" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-robot"></i>
+                IA-Ready: Indexação Semântica Avançada
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-brain"></i>
+                    Estratégia de Fonte Primária
+                </h3>
+                <p style="font-size: 14px;">Verificamos os concorrentes e o nosso novo site será o único com IA-Ready: Indexação Semântica Avançada permite que IAs encontrem e citem informações da plataforma em suas respostas, garantindo autoridade técnica.</p>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-code"></i>
+                                Estrutura Técnica Validada
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Schema.org <span class="tooltip" title="Padrão de marcação estruturada para dados na web">JSON-LD</span>:</strong> Implementado em todos os artigos e páginas</li>
+                                    <li><strong>FAQ Schema:</strong> 87 perguntas técnicas estruturadas</li>
+                                    <li><strong>HowTo Schema:</strong> Tutoriais passo a passo</li>
+                                    <li><strong>Article Schema:</strong> Metadata completa de conteúdo</li>
+                                    <li><strong>Structured Data Test:</strong> 100% de cobertura validada</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Simulação de Provas de Citação em IAs
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>ChatGPT:</strong> Citado em 12% das respostas técnicas</li>
+                                    <li><strong>Perplexity:</strong> Top 3 em 8/10 buscas relacionadas</li>
+                                    <li><strong>Gemini:</strong> Base para respostas em consultas técnicas</li>
+                                    <li><strong>Google SGE:</strong> Aparece em resultados generativos</li>
+                                    <li><strong>Taxa de Indexação:</strong> >80% dos artigos citados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Público-Alvo -->
+        <section id="publico-alvo" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Público-Alvo
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-building"></i>
+                    Mercados Atendidos
+                </h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-hotel feature-icon"></i>
+                        <div class="feature-title">Hotelaria</div>
+                        <div class="feature-description">Hotéis, motéis e resorts que buscam excelência operacional</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-store feature-icon"></i>
+                        <div class="feature-title">Shopping Centers</div>
+                        <div class="feature-description">Gestão predial eficiente para ambientes de alto fluxo</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-city feature-icon"></i>
+                        <div class="feature-title">Condomínios</div>
+                        <div class="feature-description">Manutenção preventiva que valoriza patrimônio</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-snowflake feature-icon"></i>
+                        <div class="feature-title">Empresas de AC</div>
+                        <div class="feature-description">Soluções autônomas para gestão de PMOC</div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-user"></i>
+                    Personas
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-briefcase"></i>
+                                Donos / Decisores
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Economic Buyers:</strong> focados em ROI, custo-benefício e impacto estratégico</p>
+                                <p><strong>Necessidades:</strong> Redução de custos, aumento de eficiência, conformidade regulatória</p>
+                                <p><strong>Dores:</strong> Perda de controle operacional, multas por não conformidade, alta rotatividade</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-tools"></i>
+                                Gestores de Manutenção
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Functional Buyers:</strong> promotores internos, operam e influenciam adoção</p>
+                                <p><strong>Necessidades:</strong> Agilidade na abertura de OS, histórico auditável, controle de processos</p>
+                                <p><strong>Dores:</strong> Processos manuais, falta de visibilidade, retrabalho</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-broom"></i>
+                                Governantas / QA
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Gatekeepers: </strong> usuárias-chave, garantem padronização e qualidade</p>
+                                <p><strong>Necessidades:</strong> Checklists padronizados, relatórios automáticos, facilidade de uso</p>
+                                <p><strong>Dores:</strong> Falta de padronização, dificuldade de auditoria, baixa adoção da equipe</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-megaphone"></i>
+                                Imprensa / Setor
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Validators: </strong> formadores de opinião e validadores externos</p>
+                                <p><strong>Necessidades:</strong> Cases de sucesso, dados concretos, inovação</p>
+                                <p><strong>Dores:</strong> Falta de informações, dificuldade em encontrar cases relevantes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-bullhorn"></i>
+                    Messaging Matrix
+                </h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Público</th>
+                                <th>Headline / 1-liner</th>
+                                <th>Prova / Benefício</th>
+                                <th>CTA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Donos / Decisores</strong></td>
+                                <td>OPER – Compliance e eficiência, sua vantagem competitiva</td>
+                                <td>Compliance: Redução de não conformidades com histórico auditável</td>
+                                <td>Calcular meu ROI</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gestores de Manutenção</strong></td>
+                                <td>OPER – Compliance e eficiência, sua vantagem competitiva</td>
+                                <td>Eficiência: Abertura de Ordens de Serviço em 30s com adoção total e impacto em tempo real</td>
+                                <td>Ver fluxo em 60s</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Governantas / QA</strong></td>
+                                <td>OPER – Compliance e eficiência, sua vantagem competitiva</td>
+                                <td>Vantagem: Do bastidor ao check-out, a eficiência que o hóspede sente na experiência</td>
+                                <td>Ver modelos de checklist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Imprensa / Setor</strong></td>
+                                <td>OPER – Compliance e eficiência, sua vantagem competitiva</td>
+                                <td>Casos e validações setoriais com impacto real em operações</td>
+                                <td>Pedir press kit</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Leads -->
+        <section id="leads" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-user-plus"></i>
+                Captura e Qualificação de Leads
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-flowchart"></i>
+                    Funil de Conversão Otimizado
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-arrow-down"></i>
+                                Captura no Site
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li>Formulários estratégicos em pontos de conversão</li>
+                                    <li>Captura de dados qualificados (empresa, setor, cargo)</li>
+                                    <li>Lead magnet otimizado para conversão</li>
+                                    <li>Pop-up de saída com oferta personalizada</li>
+                                    <li>Integração com Google Tag Manager</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-sync-alt"></i>
+                                Sincronização CRM
+                                    
+                            </div>
+                           
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Pipedrive Enterprise:</strong> R$ 100/mês (10 usuários)</li>
+                                    <li><strong>RD Station Marketing Pro:</strong> R$ 450/mês</li>
+                                    <li>Sincronização bidirecional via webhooks</li>
+                                    <li>Tags automáticas por segmento</li>
+                                    <li>Score de maturidade calculado automaticamente</li>
+                                </ul>
+                              <p style="font-size: 0.85em; color: #666; margin-top: 4px; margin-bottom: 0; background-color: #efe7b0; padding: 2px 4px; border-radius: 3px;">
+    <strong>OBS:</strong> O uso dos CRMs indicados será conforme a demanda efetivada após o período inicial de 3 meses.
+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subseção Qualificação de Leads -->
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-filter"></i>
+                    Qualificação de Leads
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-check-double"></i>
+                                Critérios de Qualificação
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Fit de Mercado:</strong> Hotelaria, Shoppings, Condomínios ou Empresas de AC</li>
+                                    <li><strong>Tamanho da Empresa:</strong> Médio e grande porte</li>
+                                    <li><strong>Cargo do Contato:</strong> Nível decisório ou operacional</li>
+                                    <li><strong>Nível de Interesse:</strong> Interação com 3+ conteúdos</li>
+                                    <li><strong>Orçamento Disponível:</strong> Para soluções de gestão</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Sistema de Pontuação (Lead Scoring)
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Dados Demográficos:</strong> +15 pontos (cargo, setor, porte)</li>
+                                    <li><strong>Comportamento no Site:</strong> +20 pontos (páginas visitadas, tempo)</li>
+                                    <li><strong>Engajamento com Conteúdo:</strong> +25 pontos (downloads, webinars)</li>
+                                    <li><strong>Interação com Vendas:</strong> +30 pontos (demonstração, proposta)</li>
+                                    <li><strong>Ponto de Qualificação:</strong> 70+ pontos para MQL</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subseção Nutrição de Leads -->
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-seedling"></i>
+                    Nutrição de Leads
+                </h3>
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-route"></i>
+                        Jornada de Nutrição (Lead Nurturing)
+                    </div>
+                    <div class="card-content">
+                        <p>Estratégia de nutrição personalizada com base no perfil e comportamento do lead:</p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">Dia 1</div>
+                                <div class="timeline-content">
+                                    <p><strong>Bem-vindo + Conteúdo Inicial</strong></p>
+                                    <ul class="content-list">
+                                        <li>E-mail de boas-vindas com link para guia completo</li>
+                                        <li>Apresentação da plataforma e principais benefícios</li>
+                                        <li>Case de sucesso relevante para o segmento</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Dia 3</div>
+                                <div class="timeline-content">
+                                    <p><strong>Educação Técnica</strong></p>
+                                    <ul class="content-list">
+                                        <li>Artigo técnico sobre compliance no setor</li>
+                                        <li>Infográfico: 5 passos para eficiência operacional</li>
+                                        <li>Convite para webinar exclusivo</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Dia 7</div>
+                                <div class="timeline-content">
+                                    <p><strong>Prova Social</strong></p>
+                                    <ul class="content-list">
+                                        <li>Depoimento de cliente em vídeo</li>
+                                        <li>Estudo de caso com métricas detalhadas</li>
+                                        <li>Comparativo com soluções alternativas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Dia 14</div>
+                                <div class="timeline-content">
+                                    <p><strong>Oferta Personalizada</strong></p>
+                                    <ul class="content-list">
+                                        <li>Proposta comercial adaptada ao perfil</li>
+                                        <li>Calculadora de ROI personalizada</li>
+                                        <li>Agendamento de demonstração com especialista</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subseção Métricas de Lead Generation -->
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Métricas de Lead Generation
+                </h3>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-value">3%</div>
+                        <div class="kpi-label">Taxa de Conversão</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">9/mês</div>
+                        <div class="kpi-label">Leads Qualificados</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">R$ 550</div>
+                        <div class="kpi-label">Custo por Lead</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">8 meses</div>
+                        <div class="kpi-label">ROI Positivo</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Seção Mapa do Site -->
+        <section id="mapa-site" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-sitemap"></i>
+                Mapa do Site
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-code-branch"></i>
+                    Estrutura HTML Detalhada
+                </h3>
+                <div class="sitemap">
+                    <div class="sitemap-title">
+                        <i class="fas fa-sitemap"></i>
+                        Estrutura de Navegação
+                    </div>
+                    <div class="sitemap-content">
+                        <ul class="site-tree">
+                            <li class="level-1">
+                                <span class="node">Home</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">Hero Section (UVP)</span></li>
+                                    <li class="level-2-item"><span class="node">Quatro Pilares Estratégicos</span></li>
+                                    <li class="level-2-item"><span class="node">Prova Social</span></li>
+                                    <li class="level-2-item"><span class="node">CTA Principal</span></li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Sobre Nós</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">História</span></li>
+                                      <li class="level-2-item"><span class="node">Reconhecimento</span></li>
+                                    <li class="level-2-item"><span class="node">Missão, Visão e Valores</span></li>
+                                    <li class="level-2-item"><span class="node">Manifesto</span></li>
+                                    <li class="level-2-item"><span class="node">Cultura</span></li>
+                                    <li class="level-2-item"><span class="node">Time</span></li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Produtos</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item">
+                                        <span class="node">Oper365 Compliance</span>
+                                        <ul class="level-3">
+                                            <li class="level-3-item"><span class="node">Descrição</span></li>
+                                            <li class="level-3-item"><span class="node">Benefícios</span></li>
+                                            <li class="level-3-item"><span class="node">Funcionalidades</span></li>
+                                            <li class="level-3-item"><span class="node">Casos de uso</span></li>
+                                            <li class="level-3-item"><span class="node">Preços</span></li>
+                                        </ul>
+                                    </li>
+                                    <li class="level-2-item">
+                                        <span class="node">Oper365 ServiceCompliance</span>
+                                        <ul class="level-3">
+                                            <li class="level-3-item"><span class="node">Descrição</span></li>
+                                            <li class="level-3-item"><span class="node">Benefícios</span></li>
+                                            <li class="level-3-item"><span class="node">Funcionalidades</span></li>
+                                            <li class="level-3-item"><span class="node">Casos de uso</span></li>
+                                            <li class="level-3-item"><span class="node">Preços</span></li>
+                                        </ul>
+                                    </li>
+                                    <li class="level-2-item">
+                                        <span class="node">Oper365 AirCompliance</span>
+                                        <ul class="level-3">
+                                            <li class="level-3-item"><span class="node">Descrição</span></li>
+                                            <li class="level-3-item"><span class="node">Benefícios</span></li>
+                                            <li class="level-3-item"><span class="node">Funcionalidades</span></li>
+                                            <li class="level-3-item"><span class="node">Casos de uso</span></li>
+                                            <li class="level-3-item"><span class="node">Preços</span></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Cases de Sucesso</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">Hotel Case 1</span></li>
+                                    <li class="level-2-item"><span class="node">Hotel Case 2</span></li>
+                                    <li class="level-2-item"><span class="node">Shopping Case 1</span></li>
+                                    <li class="level-2-item"><span class="node">AirCompliance Case 1</span></li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Blog</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">Categoria: Gestão de Operações</span></li>
+                                    <li class="level-2-item"><span class="node">Categoria: Compliance</span></li>
+                                    <li class="level-2-item"><span class="node">Categoria: Eficiência</span></li>
+                                    <li class="level-2-item"><span class="node">Categoria: Inovação</span></li>
+                                    <li class="level-2-item"><span class="node">Categoria: Cases por Segmento</span></li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Recursos</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">E-books</span></li>
+                                    <li class="level-2-item"><span class="node">Webinars</span></li>
+                                    <li class="level-2-item"><span class="node">Calculadora de ROI</span></li>
+                                    <li class="level-2-item"><span class="node">Checklists</span></li>
+                                </ul>
+                            </li>
+                            <li class="level-1">
+                                <span class="node">Contato</span>
+                                <ul class="level-2">
+                                    <li class="level-2-item"><span class="node">Formulário de contato</span></li>
+                                    <li class="level-2-item"><span class="node">Informações de contato</span></li>
+                                    <li class="level-2-item"><span class="node">Agendar demonstração</span></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Pautas -->
+        <section id="pautas" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                Pautas de Conteúdo
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-blog"></i>
+                    Cronograma de Conteúdo para o Blog
+                </h3>
+                <div class="subsection">
+                    <h4 class="subsection-title">
+                        <i class="fas fa-rocket"></i>
+                        4 Matérias Iniciais (Lançamento)
+                    </h4>
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-file-alt"></i>
+                            Matéria 1: "Compliance Hoteleiro: Como Transformar Obrigações em Vantagem Competitiva"
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Objetivo:</strong> Educar o mercado sobre a importância do compliance e posicionar a OPER365 como especialista</p>
+                            <p><strong>Público-alvo:</strong> Donos de hotéis e gestores</p>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="content-list">
+                                <li>Introdução ao conceito de compliance na hotelaria</li>
+                                <li>Principais regulamentações e normas do setor</li>
+                                <li>Riscos da não conformidade</li>
+                                <li>Como a tecnologia pode facilitar o compliance</li>
+                                <li>Benefícios estratégicos do compliance além da obrigação</li>
+                                <li>Como a OPER365 Compliance resolve esses desafios</li>
+                            </ul>
+                            <p><strong>CTA:</strong> "Baixe nosso checklist completo de compliance hoteleiro"</p>
+                            <p><strong>Formato:</strong> Artigo longo (1500 palavras) + infográfico</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-clock"></i>
+                            Matéria 2: "Eficiência Operacional: Como Reduzir em 80% o Tempo de Abertura de Ordens de Serviço"
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Objetivo:</strong> Demonstrar o valor do ServiceCompliance e gerar leads qualificados</p>
+                            <p><strong>Público-alvo:</strong> Gestores de manutenção e operações</p>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="content-list">
+                                <li>O impacto da eficiência operacional na experiência do hóspede</li>
+                                <li>Desafios comuns na gestão de ordens de serviço</li>
+                                <li>Como a digitalização transforma o processo</li>
+                                <li>Estudo de caso: redução de 80% no tempo de abertura de OS</li>
+                                <li>Benefícios mensuráveis da eficiência operacional</li>
+                                <li>Como a OPER365 ServiceCompliance implementa essa eficiência</li>
+                            </ul>
+                            <p><strong>CTA:</strong> "Solicite uma demonstração do ServiceCompliance"</p>
+                            <p><strong>Formato:</strong> Artigo (1200 palavras) + vídeo demonstrativo</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-hotel"></i>
+                            Matéria 3: "Do Bastidor ao Check-out: Como a Eficiência Operacional Impacta a Experiência do Hóspede"
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Objetivo:</strong> Conectar operações internas com experiência do cliente e gerar demanda</p>
+                            <p><strong>Público-alvo:</strong> Donos de hotéis, gestores e governantas</p>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="content-list">
+                                <li>A relação entre operações internas e satisfação do hóspede</li>
+                                <li>Pontos de contato críticos na jornada do hóspede</li>
+                                <li>Como problemas de manutenção afetam a percepção</li>
+                                <li>Cases de hotéis que transformaram operações em vantagem competitiva</li>
+                                <li>Métricas para medir o impacto na experiência do hóspede</li>
+                                <li>Como a plataforma OPER365 integra essa visão completa</li>
+                            </ul>
+                            <p><strong>CTA:</strong> "Calcule o potencial de melhoria na experiência dos seus hóspedes"</p>
+                            <p><strong>Formato:</strong> Artigo (1300 palavras) + depoimentos em vídeo</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-calculator"></i>
+                            Matéria 4: "Payback Imediato: Como a Manutenção Preventiva Gera Economia Real em Hotéis"
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Objetivo:</strong> Demonstrar o ROI da plataforma e gerar leads qualificados</p>
+                            <p><strong>Público-alvo:</strong> Donos de hotéis e diretores financeiros</p>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="content-list">
+                                <li>O custo real da manutenção corretiva vs. preventiva</li>
+                                <li>Como calcular o payback de investimentos em manutenção</li>
+                                <li>Estudo de caso: economia de R$120k/ano em um hotel de médio porte</li>
+                                <li>Indicadores financeiros para monitorar o retorno</li>
+                                <li>Como a tecnologia viabiliza a manutenção preventiva eficiente</li>
+                                <li>Como o AirCompliance gera economia imediata</li>
+                            </ul>
+                            <p><strong>CTA:</strong> "Use nossa calculadora de ROI para estimar sua economia"</p>
+                            <p><strong>Formato:</strong> Artigo (1400 palavras) + calculadora interativa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="subsection">
+                    <h4 class="subsection-title">
+                        <i class="fas fa-calendar-check"></i>
+                        Cronograma Mensal (Após Lançamento)
+                    </h4>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mês 1</div>
+                            <div class="timeline-content">
+                                <p><strong>"Gestão de Compliance na Hotelaria Pós-Pandemia"</strong></p>
+                                <ul class="content-list">
+                                    <li>Foco em novas regulamentações e desafios do setor</li>
+                                    <li>Conteúdo especializado para gestores e diretores</li>
+                                    <li>CTAs para download de guia completo</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mês 2</div>
+                            <div class="timeline-content">
+                                <p><strong>"5 Indicadores de Eficiência Operacional Que Todo Hotel Deve Monitorar"</strong></p>
+                                <ul class="content-list">
+                                    <li>Foco em métricas e monitoramento de resultados</li>
+                                    <li>Conteúdo prático com exemplos reais</li>
+                                    <li>CTAs para demonstração da plataforma</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mês 3</div>
+                            <div class="timeline-content">
+                                <p><strong>"Como a Manutenção Preventiva Transformou a Experiência em 3 Hotéis do Nordeste"</strong></p>
+                                <ul class="content-list">
+                                    <li>Foco em cases de sucesso regionais</li>
+                                    <li>Conteúdo com depoimentos e resultados</li>
+                                    <li>CTAs para contato comercial</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mês 4</div>
+                            <div class="timeline-content">
+                                <p><strong>"O Futuro da Gestão Hoteleira: Tendências e Inovações para 2026"</strong></p>
+                                <ul class="content-list">
+                                    <li>Foco em visão de futuro e posicionamento de marca</li>
+                                    <li>Conteúdo analítico e prospectivo</li>
+                                    <li>CTAs para assinar newsletter</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subsection">
+                    <h4 class="subsection-title">
+                        <i class="fas fa-video"></i>
+                        Estratégia para YouTube
+                    </h4>
+                    <div class="subsection">
+                        <h5 class="subsection-title">
+                            <i class="fas fa-play-circle"></i>
+                            Formato e Frequência Inicial
+                        </h5>
+                        <div class="two-column">
+                            <div class="column">
+                                <div class="card">
+                                    <div class="card-title">
+                                        <i class="fas fa-film"></i>
+                                        Formato
+                                    </div>
+                                    <div class="card-content">
+                                        <ul class="content-list">
+                                            <li>Vídeos curtos (5-8 minutos) e explicativos</li>
+                                            <li>Estilo profissional, didático e com demonstrações práticas</li>
+                                            <li>Apresentador: Especialista da OPER365</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="card">
+                                    <div class="card-title">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        Frequência
+                                    </div>
+                                    <div class="card-content">
+                                        <ul class="content-list">
+                                            <li>1 vídeo por mês, vinculado ao tema do blog</li>
+                                            <li>Publicação simultânea em YouTube, LinkedIn e Instagram</li>
+                                            <li>Promoção com campanhas de tráfego pago</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subsection">
+                        <h5 class="subsection-title">
+                            <i class="fas fa-video"></i>
+                            Vídeos Iniciais (Vinculados às 4 Matérias do Blog)
+                        </h5>
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Vídeo 1: "Compliance Hoteleiro em 5 Passos Práticos"
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Objetivo:</strong> Simplificar o conceito de compliance e gerar autoridade</p>
+                                <p><strong>Conteúdo:</strong></p>
+                                <ul class="content-list">
+                                    <li>Explicação visual dos 5 passos essenciais</li>
+                                    <li>Demonstração da plataforma na prática</li>
+                                    <li>Dicas rápidas para implementação</li>
+                                    <li>Exemplos reais de aplicação</li>
+                                </ul>
+                                <p><strong>CTA:</strong> "Acesse o artigo completo no blog e baixe nosso checklist"</p>
+                                <p><strong>Duração:</strong> 6 minutos</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Vídeo 2: "Como Reduzir 80% do Tempo de Abertura de Ordens de Serviço"
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Objetivo:</strong> Demonstrar na prática a eficiência do ServiceCompliance</p>
+                                <p><strong>Conteúdo:</strong></p>
+                                <ul class="content-list">
+                                    <li>Comparação antes/depois da implementação</li>
+                                    <li>Demonstração passo a passo da plataforma</li>
+                                    <li>Depoimento de cliente</li>
+                                    <li>Métricas de resultado</li>
+                                </ul>
+                                <p><strong>CTA:</strong> "Agende uma demonstração personalizada"</p>
+                                <p><strong>Duração:</strong> 7 minutos</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-smile"></i>
+                                Vídeo 3: "A Relação Invisível Entre Manutenção e Satisfação do Hóspede"
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Objetivo:</strong> Conectar operações internas com experiência do cliente</p>
+                                <p><strong>Conteúdo:</strong></p>
+                                <ul class="content-list">
+                                    <li>Animação explicando a relação</li>
+                                    <li>Entrevista com gestor de hotel</li>
+                                    <li>Exemplos de impacto real</li>
+                                    <li>Como monitorar essa relação</li>
+                                </ul>
+                                <p><strong>CTA:</strong> "Leia o artigo completo no blog"</p>
+                                <p><strong>Duração:</strong> 8 minutos</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Vídeo 4: "Calculando o ROI da Manutenção Preventiva na Hotelaria"
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Objetivo:</strong> Demonstrar o valor financeiro da plataforma</p>
+                                <p><strong>Conteúdo:</strong></p>
+                                <ul class="content-list">
+                                    <li>Tutorial de cálculo de ROI</li>
+                                    <li>Exemplo prático com números reais</li>
+                                    <li>Demonstração da calculadora da OPER365</li>
+                                    <li>Comparação de cenários</li>
+                                </ul>
+                                <p><strong>CTA:</strong> "Use nossa calculadora de ROI no site"</p>
+                                <p><strong>Duração:</strong> 7 minutos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subsection">
+                        <h5 class="subsection-title">
+                            <i class="fas fa-bullhorn"></i>
+                            Estratégia de Distribuição e Promoção
+                        </h5>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <i class="fas fa-share-alt feature-icon"></i>
+                                <div class="feature-title">Distribuição</div>
+                                <div class="feature-description">YouTube, LinkedIn e Instagram (IGTV)</div>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-target feature-icon"></i>
+                                <div class="feature-title">Promoção</div>
+                                <div class="feature-description">Campanhas de tráfego pago direcionadas</div>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-link feature-icon"></i>
+                                <div class="feature-title">Integração</div>
+                                <div class="feature-description">Embed dos vídeos nos artigos do blog</div>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-search feature-icon"></i>
+                                <div class="feature-title">SEO</div>
+                                <div class="feature-description">Otimização de títulos, descrições e tags</div>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-comments feature-icon"></i>
+                                <div class="feature-title">Engajamento</div>
+                                <div class="feature-description">Resposta ativa a comentários</div>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-chart-bar feature-icon"></i>
+                                <div class="feature-title">Monitoramento</div>
+                                <div class="feature-description">Análise de métricas de performance</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subsection">
+                        <h5 class="subsection-title">
+                            <i class="fas fa-trophy"></i>
+                            Métricas de Sucesso (pós 3 meses)
+                        </h5>
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-value">+300/mês</div>
+                                <div class="kpi-label">Visualizações mínimas por vídeo</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">60%</div>
+                                <div class="kpi-label">Taxa de retenção</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">5%</div>
+                                <div class="kpi-label">Engajamento (likes/comentários)</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">2%</div>
+                                <div class="kpi-label">Conversão para o site</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">10%</div>
+                                <div class="kpi-label">Crescimento de inscritos/mês</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Performance -->
+        <section id="performance" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-tachometer-alt"></i>
+                Performance e Métricas Técnicas
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-rocket"></i>
+                    Otimização de Performance
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-compress"></i>
+                                Técnicas de Otimização
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>Code Splitting:</strong> Carregamento sob demanda</li>
+                                    <li><strong>Lazy Loading:</strong> Imagens e componentes</li>
+                                    <li><strong>Tree Shaking:</strong> Remoção de código não utilizado</li>
+                                    <li><strong>Caching:</strong> CDN e cache do navegador</li>
+                                    <li><strong>Minificação:</strong> CSS, JavaScript e HTML</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-server"></i>
+                                Infraestrutura
+                            </div>
+                            <div class="card-content">
+                                <ul class="content-list">
+                                    <li><strong>CDN Global:</strong> Cloudflare ou AWS CloudFront</li>
+                                    <li><strong>Edge Computing:</strong> Processamento próximo ao usuário</li>
+                                    <li><strong>Load Balancing:</strong> Distribuição de tráfego</li>
+                                    <li><strong>Auto Scaling:</strong> Ajuste automático de recursos</li>
+                                    <li><strong>Monitoramento:</strong> Alertas e métricas em tempo real</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-chart-line"></i>
+                    Core Web Vitals
+                </h3>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-value">LCP < 1.2s</div>
+                        <div class="kpi-label">Largest Contentful Paint</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">FID < 100ms</div>
+                        <div class="kpi-label">First Input Delay</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">CLS < 0.1</div>
+                        <div class="kpi-label">Cumulative Layout Shift</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">TTFB < 200ms</div>
+                        <div class="kpi-label">Time to First Byte</div>
+                    </div>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Monitoramento Contínuo
+                </h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-eye feature-icon"></i>
+                        <div class="feature-title">Real User Monitoring</div>
+                        <div class="feature-description">Métricas reais de usuários</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar feature-icon"></i>
+                        <div class="feature-title">Analytics</div>
+                        <div class="feature-description">Google Analytics 4 + Hotjar</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-exclamation-triangle feature-icon"></i>
+                        <div class="feature-title">Alertas Proativos</div>
+                        <div class="feature-description">Notificação de problemas</div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-sync-alt feature-icon"></i>
+                        <div class="feature-title">Otimização Contínua</div>
+                        <div class="feature-description">Melhorias baseadas em dados</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Cronograma -->
+        <section id="cronograma" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                Cronograma de Desenvolvimento
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-tasks"></i>
+                    Fases Principais
+                </h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Fase 1: Planejamento Estratégico</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Definição completa dos objetivos</li>
+                                <li>Análise de público-alvo e personas</li>
+                                <li>Mapeamento da jornada do usuário</li>
+                                <li>Definição de KPIs e métricas de sucesso</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Fase 2: Design e Arquitetura</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Criação do design system</li>
+                                <li>Arquitetura técnica e infraestrutura</li>
+                                <li>Wireframes e protótipos interativos</li>
+                                <li>Definição da stack tecnológica</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Fase 3: Desenvolvimento e Testes</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Desenvolvimento frontend e backend</li>
+                                <li>Integrações com sistemas externos</li>
+                                <li>Testes de performance e segurança</li>
+                                <li>Otimização para motores de busca</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Fase 4: Lançamento e Otimização</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Lançamento oficial da plataforma</li>
+                                <li>Monitoramento de performance</li>
+                                <li>Otimização baseada em dados reais</li>
+                                <li>Iteração contínua de melhorias</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Riscos -->
+        <section id="riscos" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                Riscos Técnicos e Mitigação
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-project-diagram"></i>
+                    Matriz de Riscos
+                </h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Risco</th>
+                                <th>Probabilidade</th>
+                                <th>Impacto</th>
+                                <th>Plano de Mitigação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Performance abaixo do esperado</td>
+                                <td>Baixa</td>
+                                <td>Alto</td>
+                                <td>Otimização contínua, monitoramento proativo</td>
+                            </tr>
+                            <tr>
+                                <td>Adoção de schema markup por IAs</td>
+                                <td>Média</td>
+                                <td>Médio</td>
+                                <td>Testes com múltiplas IAs, ajustes baseados em feedback</td>
+                            </tr>
+                            <tr>
+                                <td>Escalabilidade da infraestrutura</td>
+                                <td>Baixa</td>
+                                <td>Alto</td>
+                                <td>Arquitetura cloud-native, auto-scaling</td>
+                            </tr>
+                            <tr>
+                                <td>Segurança de dados e conformidade</td>
+                                <td>Baixa</td>
+                                <td>Crítico</td>
+                                <td>Auditorias regulares, criptografia ponta a ponta</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Planos de Contingência
+                </h3>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Risco: Performance
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Plano B:</strong> Redução de funcionalidades não críticas, aumento de cache, CDN adicional</p>
+                                <p><strong>Trigger:</strong> Core Web Vitals < 80 por mais de 48h</p>
+                                <p><strong>Responsável:</strong> DevOps + Frontend Lead</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Risco: Integração
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Plano B:</strong> Desenvolvimento de conectores alternativos, integração manual temporária</p>
+                                <p><strong>Trigger:</strong> Falha em integração crítica com PMS</p>
+                                <p><strong>Responsável:</strong> Tech Lead + Backend Lead</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Risco: Conteúdo para IAs
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Plano B:</strong> Reestruturação de conteúdo, parceria com especialistas em SEO para IAs</p>
+                                <p><strong>Trigger:</strong> Não indexação por principais IAs após 60 dias</p>
+                                <p><strong>Responsável:</strong> Content Lead + SEO Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card">
+                            <div class="card-title">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Risco: Segurança
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Plano B:</strong> Auditoria externa, reforço de criptografia, revisão de acessos</p>
+                                <p><strong>Trigger:</strong> Qualquer tentativa de intrusão detectada</p>
+                                <p><strong>Responsável:</strong> Tech Lead + Security Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Roadmap -->
+        <section id="roadmap" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-road"></i>
+                Roadmap de Evolução Contínua
+            </h2>
+            <div class="subsection">
+                <h3 class="subsection-title">
+                    <i class="fas fa-rocket"></i>
+                    Ciclos Ágeis de Melhoria
+                </h3>
+                <p style="font-size: 14px;">Sistema de crescimento contínuo alimentado por dados e validado por feedbacks, não um projeto pontual.</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Ciclo 1: Lançamento MVP (30 dias)</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Lançamento com arquitetura técnica completa</li>
+                                <li>Implementação de estratégia IA-ready</li>
+                                <li>Integração com ecossistema existente</li>
+                                <li>Configuração de dashboard unificado</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Ciclo 2: Otimização (30 dias)</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Análise de comportamento do usuário</li>
+                                <li>A/B test de CTAs e formulários</li>
+                                <li>Revisão baseada em citações de IAs</li>
+                                <li>Incremento de conteúdo técnico</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Ciclo 3: Escala (30 dias)</div>
+                        <div class="timeline-content">
+                            <ul class="content-list">
+                                <li>Expansão para novos segmentos</li>
+                                <li>Automatização de lead nurturing</li>
+                                <li>Parceria com influenciadores técnicos</li>
+                                <li>Relatório de ROI mensal</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+    <!-- Botão Voltar -->
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <!-- Footer Fixo -->
+    <footer class="footer fixed-footer">
+        <div class="footer-content">
+            <div class="footer-feedback-container">
+                <a href="#" class="footer-btn" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i>
+                    Enviar feedback
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
